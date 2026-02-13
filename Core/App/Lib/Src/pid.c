@@ -154,7 +154,7 @@ float PID_Calculate(PID_Controller *pid, PID_Mode *mode, float Current) {
     // 计算总输出////////////////////////////////////////////////////////////////
 
     if (mode->IntegralOutput_filter == 1) {
-      uint8_t a = 0.1;
+      float a = 0.1f;
 
       IntegralTerm =
           a * pid->CurrentIntegral + (1 - a) * pid->IntegralOutput_last;
@@ -229,7 +229,7 @@ float PID_Calculate(PID_Controller *pid, PID_Mode *mode, float Current) {
     // 计算增量输出////////////////////////////////////////////////////////
 
     if (mode->IntegralOutput_filter == 1) {
-      uint8_t a = 0.1;
+      float a = 0.1f;
 
       IntegralTerm =
           a * pid->CurrentIntegral + (1 - a) * pid->IntegralOutput_last;

@@ -24,7 +24,6 @@
 #include "tim.h"
 #include "usart.h"
 
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "font.h"
@@ -103,6 +102,39 @@ int main(void) {
   HAL_TIM_Base_Start_IT(&htim3);
   HAL_Delay(20);
   OLED_Init();
+
+  PID_Controller pid;
+  PID_Mode pid_mode;
+
+  pid.Kp = 0;          // 比例系数
+  pid.Ki = 0;          // 积分系数
+  pid.Kd = 0;          // 微分系数
+  pid.Target = 0;      // 目标值 (设定值)
+  pid.OutputMax = 0;   // 输出上限
+  pid.OutputMin = 0;   // 输出下限
+  pid.IntegralMax = 0; // 积分限幅上限 (抗饱和)
+  pid.IntegralMin = 0; // 积分限幅下限
+
+  // 运行模式
+  pid_mode.PositionMode =
+      0; // 位置式PID使能(位置式与增量式二选一)___________(默认位置式)
+  pid_mode.IncrementalMode = 0; // 增量式PID使能(位置式与增量式二选一)
+  // 积分控制
+  pid_mode.integral_limiting = 0;   // 积分限幅使能___________(默认使能)
+  pid_mode.integral_separation = 0; // 积分分离使能___________(默认失能)
+  pid_mode.integral_separation_threshold = 0; // 积分分离阈值
+  pid_mode.integration_variablespeed = 0; // 积分变速度使能___________(默认失能)
+  pid_mode.IntegralOutput_filter = 0; // 积分输出滤波使能___________(默认失能)
+  // 微分控制
+  pid_mode.differential_drecedence = 0; // 微分先行使能___________(默认失能)
+  pid_mode.differentiation_incomplete =
+      0; // 不完微分全使能___________(默认失能)
+  // 输出控制
+  pid_mode.output_offset = 0;  // 输出偏移使能(默认失能)
+  pid_mode.offset_value = 0;   // 偏移量
+  pid_mode.Input_deadzone = 0; // 输入死区使能___________(默认失能)
+  pid_mode.deadzone_value = 0; // 死区阈值___________(默认失能)
+
   /* USER CODE END 2 */
 
   /* Init scheduler */

@@ -22,6 +22,10 @@
  * @note
  * 为保证中文显示正常 请将编译器的字符集设置为UTF-8
  *
+ * 修订历史：
+ * 版本  日期        作者      描述
+ * 1.0   2023-08-19  波特律动(keysking 博哥在学习)     初始版本
+ * 1.1   2025-02-13  Anyya     增加读显存功能
  */
 #include "oled.h"
 #include "i2c.h"
@@ -39,8 +43,6 @@
 
 // 显存
 uint8_t OLED_GRAM[OLED_PAGE][OLED_COLUMN];
-uint8_t CURSOR_GRAM[OLED_PAGE][OLED_COLUMN];
-uint8_t T_GRAM[OLED_PAGE][OLED_COLUMN];
 
 uint8_t OLED_ReadBytes_Fine_Data[2]; // 0数据，1长度
 
@@ -447,6 +449,8 @@ void OLED_ReadBits(uint8_t x, uint8_t y) { OLED_ReadBits_Fine(x, y, 8); }
 void OLED_ReadBlock(uint8_t x, uint8_t y, uint8_t w, uint8_t h) {
   W = w;
   H = h;
+  memset(OLED_ReadBlock_Data, 0, sizeof(OLED_ReadBlock_Data));
+  memset(OLED_ReadBlock_len, 0, sizeof(OLED_ReadBlock_len));
   uint8_t fullRow = h / 8; // 完整的行数
   uint8_t partBit = h % 8; // 不完整的字节中的有效位数
   for (uint8_t i = 0; i < w; i++) {
@@ -494,6 +498,43 @@ void OLED_MySetBlock(uint8_t x, uint8_t y, OLED_ColorMode color) {
                         OLED_ReadBlock_len[fullNum + i], color);
     }
   }
+}
+
+/**
+ * @brief 复制OLED屏幕上的一个矩形区域到另一个位置
+ *
+ * 该函数首先从指定的源位置读取一个矩形区域的数据，
+ * 然后将该数据复制到目标位置并以指定的颜色模式显示。
+ *
+ * @param x1 源区域左上角的X坐标
+ * @param y1 源区域左上角的Y坐标
+ * @param w  源区域的宽度
+ * @param h  源区域的高度
+ * @param x2 目标区域左上角的X坐标
+ * @param y2 目标区域左上角的Y坐标
+ * @param color 颜色模式，用于设置目标区域的显示颜色
+ */
+void OLED_CopyBlock(uint8_t x1, uint8_t y1, uint8_t w, uint8_t h, uint8_t x2,
+                    uint8_t y2, OLED_ColorMode color) {
+
+  OLED_ReadBlock(x1, y1, w, h);
+  OLED_MySetBlock(x2, y2, color);
+}
+
+/**
+ * @brief 反转指定区域的OLED显示内容
+ *
+ * 该函数通过调用OLED_CopyBlock函数，将指定坐标区域的内容进行反转显示。
+ * 反转操作实际上是将该区域的内容复制到自身位置，同时应用指定的颜色模式。
+ *
+ * @param x 起始横坐标（像素）
+ * @param y 起始纵坐标（像素）
+ * @param w 区域宽度（像素）
+ * @param h 区域高度（像素）
+ * @param color 颜色模式，用于控制显示效果
+ */
+void OLED_ReversalBlock(uint8_t x, uint8_t y, uint8_t w, uint8_t h) {
+  OLED_CopyBlock(x, y, w, h, x, y, OLED_COLOR_REVERSED);
 }
 // ========================== 图形绘制函数 ==========================
 /**

@@ -51,6 +51,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/App/Lib/Src/oled.c
     Core/App/Lib/Src/pid.c
     Core/App/Lib/Src/Key.c
+    Core/App/Lib/Src/aUI.c
+    
 )
 
 # Add include paths

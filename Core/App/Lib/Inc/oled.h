@@ -71,7 +71,12 @@ uint8_t OLED_ReadByte(uint8_t page, uint8_t column);
 
 void OLED_ReadBits_Fine(uint8_t x, uint8_t y, uint8_t len);
 void OLED_ReadBits(uint8_t x, uint8_t y);
-void OLED_ReadBlock(uint8_t x, uint8_t y, uint8_t w, uint8_t h);
 
+void OLED_ReadBlock(uint8_t x, uint8_t y, uint8_t w, uint8_t h);
 void OLED_MySetBlock(uint8_t x, uint8_t y, OLED_ColorMode color);
+
+void OLED_CopyBlock(uint8_t x1, uint8_t y1, uint8_t w, uint8_t h, uint8_t x2,
+                    uint8_t y2, OLED_ColorMode color);
+void OLED_ReversalBlock(uint8_t x, uint8_t y, uint8_t w, uint8_t h);
+
 #endif // __OLED_H__
